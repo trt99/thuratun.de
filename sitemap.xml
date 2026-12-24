@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thuratun.de/</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://thuratun.de/devices</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://thuratun.de/it-admin</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://thuratun.de/play</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://thuratun.de/de/</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://thuratun.de/de/devices</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://thuratun.de/de/it-admin</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://thuratun.de/de/play</loc><lastmod>2026-10-31</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://thuratun.de/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://thuratun.de/"/><xhtml:link rel="alternate" hreflang="de" href="https://thuratun.de/de/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://thuratun.de/"/></url>
+  <url><loc>https://thuratun.de/devices</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://thuratun.de/devices"/><xhtml:link rel="alternate" hreflang="de" href="https://thuratun.de/de/devices"/><xhtml:link rel="alternate" hreflang="x-default" href="https://thuratun.de/devices"/></url>
+  <url><loc>https://thuratun.de/it-admin</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://thuratun.de/it-admin"/><xhtml:link rel="alternate" hreflang="de" href="https://thuratun.de/de/it-admin"/><xhtml:link rel="alternate" hreflang="x-default" href="https://thuratun.de/it-admin"/></url>
+  <url><loc>https://thuratun.de/play</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://thuratun.de/play"/><xhtml:link rel="alternate" hreflang="de" href="https://thuratun.de/de/play"/><xhtml:link rel="alternate" hreflang="x-default" href="https://thuratun.de/play"/></url>
+  <url><loc>https://thuratun.de/de/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://thuratun.de/"/><xhtml:link rel="alternate" hreflang="de" href="https://thuratun.de/de/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://thuratun.de/"/></url>
+  <url><loc>https://thuratun.de/de/devices</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://thuratun.de/devices"/><xhtml:link rel="alternate" hreflang="de" href="https://thuratun.de/de/devices"/><xhtml:link rel="alternate" hreflang="x-default" href="https://thuratun.de/devices"/></url>
+  <url><loc>https://thuratun.de/de/it-admin</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://thuratun.de/it-admin"/><xhtml:link rel="alternate" hreflang="de" href="https://thuratun.de/de/it-admin"/><xhtml:link rel="alternate" hreflang="x-default" href="https://thuratun.de/it-admin"/></url>
+  <url><loc>https://thuratun.de/de/play</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://thuratun.de/play"/><xhtml:link rel="alternate" hreflang="de" href="https://thuratun.de/de/play"/><xhtml:link rel="alternate" hreflang="x-default" href="https://thuratun.de/play"/></url>
 </urlset>
