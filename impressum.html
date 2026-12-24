@@ -155,7 +155,9 @@ p{margin:0 0 1rem}
 .rc-qr{display:flex;justify-content:center;margin-top:1rem}
 .rc-qr svg{width:6.5rem;height:6.5rem}
 @media (max-width:52rem){.ct{grid-template-columns:1fr}.rw{max-width:22rem}}
-@media (max-width:40rem){.ct .btns{flex-wrap:nowrap;gap:.45rem}.ct .btn{flex:1 1 auto;justify-content:center;padding:.72rem .6rem;font-size:.9rem;gap:.4rem}}
+@media (max-width:40rem){.ct .btns{flex-wrap:nowrap;gap:.45rem}.ct .btn{flex:1 1 auto;justify-content:center;padding:.72rem .6rem;font-size:.9rem;gap:.4rem}
+  /* longer German labels: use a second row instead of making the page wider */
+  :root[lang="de"] .ct .btns{flex-wrap:wrap}}
 
 /* footer */
 .ft{border-top:1.5px solid var(--ink);padding:1.8rem 0 2.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem;font-size:.88rem;color:var(--muted)}
@@ -182,6 +184,7 @@ p{margin:0 0 1rem}
 .lbody{border-top:1.5px solid var(--ink);padding-top:1.4rem;margin:1.5rem 0 3rem}
 .lbody h3{font:700 1.05rem var(--sans);margin:1.8rem 0 .4rem}
 .lbody p{margin:.4rem 0;overflow-wrap:anywhere}
+@media (max-width:40rem){.lp h1{font-size:min(2.4rem,7.6vw)}}
 </style>
 <script>(function(d){d.className+=' js';try{var t=localStorage.getItem('theme');if(t)d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 </head>
@@ -220,7 +223,7 @@ p{margin:0 0 1rem}
   <div class="w">
     <footer class="ft">
       <nav aria-label="Footer"><a href="impressum" data-page="impressum.html">Impressum</a><a href="datenschutz" data-page="datenschutz.html">Datenschutz</a><a href="404" data-page="404.html">404</a></nav>
-      <div class="ft-l"><span data-i18n="ft.c">© 2026 Thura Tun, Frankfurt am Main</span><span class="ver" title="Website version">v3.4</span></div>
+      <div class="ft-l"><span data-i18n="ft.c">© 2026 Thura Tun, Frankfurt am Main</span><span class="ver" title="Website version">v3.5</span></div>
     </footer>
   </div>
 <script>

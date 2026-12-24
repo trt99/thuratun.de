@@ -155,7 +155,9 @@ p{margin:0 0 1rem}
 .rc-qr{display:flex;justify-content:center;margin-top:1rem}
 .rc-qr svg{width:6.5rem;height:6.5rem}
 @media (max-width:52rem){.ct{grid-template-columns:1fr}.rw{max-width:22rem}}
-@media (max-width:40rem){.ct .btns{flex-wrap:nowrap;gap:.45rem}.ct .btn{flex:1 1 auto;justify-content:center;padding:.72rem .6rem;font-size:.9rem;gap:.4rem}}
+@media (max-width:40rem){.ct .btns{flex-wrap:nowrap;gap:.45rem}.ct .btn{flex:1 1 auto;justify-content:center;padding:.72rem .6rem;font-size:.9rem;gap:.4rem}
+  /* longer German labels: use a second row instead of making the page wider */
+  :root[lang="de"] .ct .btns{flex-wrap:wrap}}
 
 /* footer */
 .ft{border-top:1.5px solid var(--ink);padding:1.8rem 0 2.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem;font-size:.88rem;color:var(--muted)}
@@ -245,7 +247,7 @@ p{margin:0 0 1rem}
   <div class="w">
     <footer class="ft">
       <nav aria-label="Footer"><a href="impressum" data-page="impressum.html">Impressum</a><a href="datenschutz" data-page="datenschutz.html">Datenschutz</a><a href="404" data-page="404.html">404</a></nav>
-      <div class="ft-l"><span data-i18n="ft.c">© 2026 Thura Tun, Frankfurt am Main</span><span class="ver" title="Website version">v3.4</span></div>
+      <div class="ft-l"><span data-i18n="ft.c">© 2026 Thura Tun, Frankfurt am Main</span><span class="ver" title="Website version">v3.5</span></div>
     </footer>
   </div>
 <script>
@@ -437,16 +439,35 @@ p{margin:0 0 1rem}
   (function(){
     var card=document.getElementById('nfcard'),scr=document.getElementById('nfscr'),s1=document.getElementById('nfs1'),s2=document.getElementById('nfs2'),
         term=document.getElementById('nfterm'),hint=document.getElementById('nfhint'),busy=false;
+    /* terminal sounds, made in the browser; they only play after the card was tapped */
+    var AC=window.AudioContext||window.webkitAudioContext,ac=null;
+    function beep(at,f,d,v,type){
+      if(!ac)return;var t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.setValueAtTime(v,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);
+      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02);
+    }
+    function click(at){ /* card slides in and clicks */
+      if(!ac)return;var n=Math.floor(ac.sampleRate*.05),b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0),i;
+      for(i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
+      var s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.3;s.connect(g);g.connect(ac.destination);s.start(ac.currentTime+at);
+    }
+    function sndRead(){click(.86);beep(1.05,2000,.12,.09);[1.7,2.2,2.7].forEach(function(t){beep(t,1250,.04,.03)})}
+    function sndOk(){beep(0,1568,.13,.1);beep(.17,2093,.32,.1)}
     function home(){location.href=LANG==='de'?'de/':'./'}
     card.addEventListener('click',function(){
-      if(busy)return;busy=true;card.classList.add('used');if(hint)hint.classList.add('gone');
+      if(busy)return;busy=true;
+      try{if(AC){ac=new AC();if(ac.resume)ac.resume()}}catch(e){ac=null}
+      card.classList.add('used');if(hint)hint.classList.add('gone');
       scr.classList.add('proc');s1.textContent=T('proc');s2.textContent=T('proc2');
       function approve(){
+        sndOk();
         scr.classList.remove('proc');scr.classList.add('ok');s1.textContent=T('ok');s2.textContent=T('ok2');
         term.classList.add('ok');var h=document.querySelector('.nf h1');if(h)h.textContent=T('okH');document.getElementById('nflive').textContent=T('live');
         setTimeout(home,rm?1200:2700);
       }
-      if(rm){approve();return}
+      if(rm){click(0);beep(.15,2000,.12,.09);setTimeout(approve,1300);return}
+      sndRead();
       card.style.animation='none';
       card.animate([
         {transform:'translateY(2.5rem) rotate(-6deg)'},
